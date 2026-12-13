@@ -9,7 +9,7 @@
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{font:400 max(15px,calc(var(--u)*19))/1.75 var(--sans);color:var(--ink);background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased}
-img,video{display:block;max-width:100%}
+img,video{display:block;max-width:100%}img{height:auto}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .sec{position:relative;min-height:max(100vh,calc(var(--u)*900));overflow:hidden;padding:calc(var(--u)*130) var(--pad) calc(var(--u)*60);background:var(--bg) radial-gradient(#d3d2cd 1px,transparent 1.4px) 0 0/calc(var(--u)*26) calc(var(--u)*26)}
