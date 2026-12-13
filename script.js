@@ -44,15 +44,17 @@ const words=[...rv.querySelectorAll('span')];
 
 // 6. 影片
 const dev=$('.device'),vid=dev.querySelector('video');
-$('.play').onclick=()=>{vid.paused?vid.play():vid.pause();};
+// 換播別支時要真的停掉下載，否則暫停的影片會繼續佔用頻寬
+const stop=v=>{v.pause();v.removeAttribute('src');v.load();},vsrc=vid.getAttribute('src');let vt=0;
+$('.play').onclick=()=>{if(!vid.hasAttribute('src')){vid.src=vsrc;vid.currentTime=vt;}vid.paused?vid.play():vid.pause();};
 vid.onplay=()=>{dev.classList.add('playing');$('.play').setAttribute('aria-label','暫停影片');};vid.onpause=()=>{dev.classList.remove('playing');$('.play').setAttribute('aria-label','播放影片');};
 
 // 7. 社群影片：點海報在視窗裡播放
 const dlg=$('#player'),box=dlg.querySelector('div');
-document.querySelectorAll('button.clip').forEach(b=>b.onclick=()=>{vid.pause();
-  const e=Object.assign(document.createElement('video'),{src:b.dataset.video,controls:true,autoplay:true,playsInline:true});
+document.querySelectorAll('button.clip').forEach(b=>b.onclick=()=>{if(vid.hasAttribute('src')){vt=vid.currentTime;stop(vid);vid.onpause();}
+  const e=Object.assign(document.createElement('video'),{src:b.dataset.video,poster:b.querySelector('img').src,controls:true,autoplay:true,playsInline:true});
   box.replaceChildren(e);dlg.showModal();});
-dlg.querySelector('.x').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close();};dlg.onclose=()=>{if(!dlg.open)box.replaceChildren();};
+dlg.querySelector('.x').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close();};dlg.onclose=()=>{if(dlg.open)return;box.querySelectorAll('video').forEach(stop);box.replaceChildren();};
 
 const secs=[...document.querySelectorAll('.sec')],links=[...document.querySelectorAll('.pill a')];
 function scroll(){
