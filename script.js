@@ -1,6 +1,6 @@
 const PDF=new URLSearchParams(location.search).has('pdf'), STILL=PDF||matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.documentElement.classList.toggle('pdf',PDF);
-const $=s=>document.querySelector(s), A=n=>`assets/t/${n}.jpg`;
+const $=s=>document.querySelector(s), A=n=>`assets/t/${n}.webp`;
 const work=['tb_final','c_instal','ba_final','signup','festival','seed_host','c_tap','explore','stat','seed_guide','c_cash','v_wizard','seed_ops','c_sino'];
 // 首屏一開始看得到的位置（7–15 與 20–2），放九張定稿
 const hero=['explore','c_instal','stat','seed_guide','c_tap','v_wizard','c_cash','signup','seed_host','ba_final','tb_final','seed_guide','festival','explore','seed_ops','stat','c_sino','tb_final','seed_host','bz_2','signup','festival'];
