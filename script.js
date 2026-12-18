@@ -3,7 +3,7 @@ document.documentElement.classList.toggle('pdf',PDF);
 const $=s=>document.querySelector(s), A=n=>`assets/t/${n}.webp`;
 const work=['tb_final','c_instal','ba_final','signup','festival','seed_host','c_tap','explore','stat','seed_guide','c_cash','v_wizard','seed_ops','c_sino'];
 // 首屏一開始看得到的位置（7–15 與 20–2），放九張定稿
-const hero=['explore','c_instal','stat','seed_guide','c_tap','v_wizard','c_cash','signup','seed_host','ba_final','tb_final','seed_guide','festival','explore','seed_ops','stat','c_sino','tb_final','seed_host','bz_2','signup','festival'];
+const hero=['explore','c_instal','stat','seed_guide','c_tap','v_wizard','c_cash','signup','seed_host','ba_final','tb_final','seed_guide','festival','c_transfer','seed_ops','stat','c_sino','tb_final','seed_host','bz_2','signup','festival'];
 const card=(n,w,h)=>{const d=document.createElement('div');d.className='card';if(w)d.style.cssText=`width:calc(var(--u)*${w});height:calc(var(--u)*${h})`;d.innerHTML=`<img src="${A(n)}" alt="" loading="eager">`;return d;};
 const px=v=>`calc(var(--u)*${v})`;
 
@@ -13,7 +13,7 @@ const ring=document.createElement('div');ring.className='ring';$('#ring').append
 const turn=a=>ring.style.transform=`rotateZ(-6deg) rotateX(-22deg) rotateY(${a}deg)`;
 
 // 2. 兩疊卡片，點分類會把作品抽到中間
-const pile=[['signup','seed'],['c_instal','reel'],['seed_host','seed'],['ba_final','tea'],['explore','seed'],['v_wizard','film'],['c_tap','reel'],['festival','tea'],['tb_final','seed'],['bz_2','film'],['seed_guide','seed'],['c_cash','reel'],['stat','tea'],['seed_ops','seed'],['v_pov','film'],['c_sino','reel']];
+const pile=[['signup','seed'],['c_instal','reel'],['seed_host','seed'],['ba_final','tea'],['explore','seed'],['v_wizard','film'],['c_tap','reel'],['festival','tea'],['tb_final','seed'],['bz_2','film'],['seed_guide','seed'],['c_cash','reel'],['stat','tea'],['seed_ops','seed'],['v_pov','film'],['c_sino','reel'],['c_transfer','reel']];
 // 菁英種子營點開後的左到右順序：報名開始、Team Building、自我探索、I、II、III
 const seedOrder=['signup','tb_final','explore','seed_host','seed_guide','seed_ops'];
 const pc=pile.map(([n,t])=>{const c=card(n);c.dataset.t=t;c.dataset.n=n;$('#piles').append(c);return c;});
